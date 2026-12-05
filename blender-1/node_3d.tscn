@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c8xlyfx7kkqix"]
+
+[ext_resource type="PackedScene" uid="uid://brd88hw22svh" path="res://hero-animate.glb" id="1_a202f"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mti6b"]
+size = Vector2(250, 250)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62yky"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mti6b"]
+size = Vector3(250, 0.1, 250)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4kxuq"]
+radius = 0.85839844
+height = 7.003296
+
+[node name="Node3D" type="Node3D" unique_id=1152832174]
+
+[node name="platform" type="StaticBody3D" parent="." unique_id=211343641]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platform" unique_id=609448018]
+mesh = SubResource("PlaneMesh_mti6b")
+surface_material_override/0 = SubResource("StandardMaterial3D_62yky")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform" unique_id=1546790813]
+shape = SubResource("BoxShape3D_mti6b")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2006095928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.1112347, -1.4492931)
+
+[node name="hero-animate" parent="CharacterBody3D" unique_id=1547758161 instance=ExtResource("1_a202f")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=252011799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7246008, 5.043009, 0.98247766)
+shape = SubResource("CapsuleShape3D_4kxuq")
